@@ -18,7 +18,7 @@ RUN dpkg -i dependencies/*; apt-get -y -f install
 
 # Build tools and dependencies
 RUN apt-get -y install git gcc g++ autoconf automake libtool dh-python  debhelper python3-setuptools \
-                       libxml2-dev libprotobuf-dev libpcap-dev libpcre3-dev uuid-dev pkg-config \
+                       libxml2-dev libprotobuf-dev libpcap-dev libpcre2-dev uuid-dev pkg-config \
                        python3-protobuf protobuf-compiler \
                        python3-zmq libzmq5 libzmq3-dev
 
