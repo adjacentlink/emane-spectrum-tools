@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 #
 # Copyright (c) 2018,2020 - Adjacent Link LLC, Bridgewater, New Jersey
 # All rights reserved.
@@ -71,7 +71,8 @@ class SpectrumAnalyzer(object):
                  with_waveforms,
                  with_grid,
                  thermal_noise_floor_dBm,
-                 subid_name_map):
+                 subid_name_map,
+                 dBm_max = np.nan):
         self._stream = stream
         self._hz_step = hz_step
         self._with_waveforms = with_waveforms
@@ -85,9 +86,9 @@ class SpectrumAnalyzer(object):
         self._wfall_wf= None
 
         self._min_y_total = np.nan
-        self._max_y_total = np.nan
+        self._max_y_total = dBm_max
         self._min_y_wf = np.nan
-        self._max_y_wf = np.nan
+        self._max_y_wf = dBm_max
 
         self._freq_range_hz = (hz_min,hz_max)
         self._min_freq_hz = int(np.floor(self._freq_range_hz[0] / self._hz_step) * self._hz_step)
@@ -277,7 +278,7 @@ class SpectrumAnalyzer(object):
 
         # pandas >= 0.22.0: Sum of an all-NA or empty Series is 0,
         # fill NA for older versions
-        df['Total_mW'].fillna(0,inplace=True)
+        df.fillna({'Total_mW':0},inplace=True)
 
         # convert to dBm
         np.seterr(divide = 'ignore')
@@ -576,6 +577,10 @@ argument_parser.add_argument('--title',
                              type=str,
                              help='window title')
 
+argument_parser.add_argument('--dbm-max',
+                             type=float,
+                             default=np.nan,
+                             help='maximum dBm axis limit')
 
 ns = argument_parser.parse_args()
 
@@ -605,7 +610,8 @@ def do_main():
                              args['with_waveforms'],
                              args['with_grid'],
                              args['thermal-noise-floor'],
-                             subid_name_map)
+                             subid_name_map,
+                             args['dbm_max'])
 
     stream.run()
 
