@@ -54,7 +54,7 @@ import warnings
 import daemon
 
 # PEP-440
-if sys.version_info >= (3,12):
+if sys.version_info >= (3,9):
     from packaging.version import parse as VersionParse
 else:
     from distutils.version import LooseVersion as VersionParse
